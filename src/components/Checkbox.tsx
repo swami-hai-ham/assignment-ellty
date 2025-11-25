@@ -30,7 +30,7 @@ const VARIANT_MAP: Record<
 > = {
   default: { bg: "bg-white", border: "border border-[#CDCDCD]", svg: null },
   hover: { bg: "bg-white", border: "border border-[#BDBDBD]", svg: <CheckSVG color="#E3E3E3" /> },
-  press: { bg: "bg-white", border: "border border-[#BDBDBD]", svg: <CheckSVG color="#E3E3E3" /> },
+  press: { bg: "bg-white", border: "border border-[#BDBDBD]", svg: <CheckSVG color="#878787" /> },
   checked: { bg: "bg-[#2469F6]", border: "", svg: <CheckSVG color="#fff" /> },
   "checked-hover": { bg: "bg-[#5087F8]", border: "", svg: <CheckSVG color="#fff" /> },
   "checked-press": { bg: "bg-[#5087F8]", border: "", svg: <CheckSVG color="#fff" /> },
@@ -39,7 +39,7 @@ const VARIANT_MAP: Record<
 export default function CustomCheckbox({
   externalInteraction,
   checked,
-  pointerEvents = "none", // disables direct button clicks/focus
+  pointerEvents = "none",
 }: {
   externalInteraction?: "idle" | "hover" | "press";
   checked?: boolean;
@@ -70,7 +70,7 @@ export default function CustomCheckbox({
       type="button"
       aria-checked={useChecked}
       role="checkbox"
-      tabIndex={-1} // removes tab from button, only row container is tab-focusable
+      tabIndex={-1}
       style={{ pointerEvents }}
       className={`
         ${styles.bg} ${styles.border}
@@ -78,7 +78,6 @@ export default function CustomCheckbox({
         flex items-center justify-center
         transition-colors
       `}
-      // No pointer/focus events, only renders visual
     >
       {styles.svg}
     </button>

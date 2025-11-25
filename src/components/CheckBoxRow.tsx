@@ -14,11 +14,18 @@ export function CheckboxRow({
 }) {
   const [interaction, setInteraction] = useState<"idle" | "hover" | "press">("idle");
 
+  // These handlers guarantee only "hover" while mouse is over, "press" when holding, and "idle" otherwise
+  const handleMouseEnter = () => setInteraction("hover");
+  const handleMouseLeave = () => setInteraction("idle");
+  const handleMouseDown = () => setInteraction("press");
+  const handleMouseUp = () => setInteraction("hover"); // Stay hover if mouse still over
+  const handleBlur = () => setInteraction("idle");
+
   return (
     <div
       className="flex items-center justify-between bg-white cursor-pointer"
       style={{
-        width: "100%",   
+        width: "100%",
         height: 42,
         paddingTop: 8,
         paddingBottom: 8,
@@ -28,13 +35,12 @@ export function CheckboxRow({
         ...style,
       }}
       onClick={onClick}
-      onMouseEnter={() => setInteraction("hover")}
-      onMouseLeave={() => setInteraction("idle")}
-      onMouseDown={() => setInteraction("press")}
-      onMouseUp={() => setInteraction("hover")}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
       tabIndex={0}
-      onFocus={() => setInteraction("hover")}
-      onBlur={() => setInteraction("idle")}
+      onBlur={handleBlur}
     >
       <span
         className="font-mont font-normal text-[#1F2128] text-[15px] select-none"
