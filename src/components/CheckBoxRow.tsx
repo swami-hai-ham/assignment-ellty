@@ -18,7 +18,7 @@ export function CheckboxRow({
     <div
       className="flex items-center justify-between bg-white cursor-pointer"
       style={{
-        width: 370,
+        width: "100%",   
         height: 42,
         paddingTop: 8,
         paddingBottom: 8,
