@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer base {
+  .font-mont {
+    font-family: "Montserrat", sans-serif;
+  }
+}
